@@ -1,0 +1,5 @@
+case edge_closure_detour (v2): 3 stations, 2 trucks, 5 nodes, 10 directed edges (1 closures), deadline 180 min
+initial: unmet 0, km 4.9, makespan 8, penalties 0
+evolved: unmet 0, km 4.9, makespan 8, penalties 0
+best (initial): unmet 0, km 4.9, makespan 8, vehicle minutes 11, penalties 0
+solution written to /tmp/v2sol_edge_closure_detour.json
