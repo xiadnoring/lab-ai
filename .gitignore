@@ -1,0 +1,32 @@
+# Build artifacts
+build/
+.cache/
+compile_commands.json
+*.o
+*.a
+*.so
+*.d
+
+# CMake user-specific
+CMakeUserPresets.json
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated docs (source: IMPLEMENTATION.md)
+IMPLEMENTATION.pdf
+
+# IDE / OS junk
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
