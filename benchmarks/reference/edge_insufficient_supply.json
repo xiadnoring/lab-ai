@@ -1,0 +1,25 @@
+{
+  "solution": {
+    "routes": [
+      {
+        "truck_id": "v0",
+        "stops": [
+          {
+            "station_id": "a",
+            "pickup": 2
+          },
+          {
+            "station_id": "b",
+            "drop": 2
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "unmet_target": 3,
+    "uncollected": 0,
+    "distance_km": 4,
+    "score": 304
+  }
+}
