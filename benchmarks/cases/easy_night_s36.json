@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "id": "easy_night_s36",
+  "difficulty": "easy",
+  "period": "night",
+  "seed": 36,
+  "synthetic": true,
+  "distance_model": "euclidean_km",
+  "speed_kmh": 30,
+  "service_minutes_per_scooter": 0.5,
+  "weights": {
+    "unmet_target": 100,
+    "uncollected": 50,
+    "distance_km": 1
+  },
+  "depot": {
+    "x_km": 2.0,
+    "y_km": 2.0
+  },
+  "stations": [
+    {
+      "id": "s000",
+      "kind": "residential",
+      "x_km": 2.937,
+      "y_km": 3.342,
+      "available": 2,
+      "low_battery": 5,
+      "target": 14,
+      "collection_required": 5
+    },
+    {
+      "id": "s001",
+      "kind": "transit",
+      "x_km": 3.372,
+      "y_km": 2.049,
+      "available": 11,
+      "low_battery": 7,
+      "target": 0,
+      "collection_required": 7
+    },
+    {
+      "id": "s002",
+      "kind": "business",
+      "x_km": 3.018,
+      "y_km": 1.503,
+      "available": 7,
+      "low_battery": 2,
+      "target": 2,
+      "collection_required": 2
+    },
+    {
+      "id": "s003",
+      "kind": "leisure",
+      "x_km": 0.077,
+      "y_km": 0.72,
+      "available": 4,
+      "low_battery": 6,
+      "target": 4,
+      "collection_required": 6
+    },
+    {
+      "id": "s004",
+      "kind": "residential",
+      "x_km": 0.554,
+      "y_km": 2.518,
+      "available": 0,
+      "low_battery": 6,
+      "target": 20,
+      "collection_required": 6
+    },
+    {
+      "id": "s005",
+      "kind": "transit",
+      "x_km": 3.657,
+      "y_km": 1.718,
+      "available": 4,
+      "low_battery": 3,
+      "target": 0,
+      "collection_required": 3
+    },
+    {
+      "id": "s006",
+      "kind": "business",
+      "x_km": 2.456,
+      "y_km": 0.101,
+      "available": 4,
+      "low_battery": 5,
+      "target": 4,
+      "collection_required": 5
+    },
+    {
+      "id": "s007",
+      "kind": "leisure",
+      "x_km": 3.965,
+      "y_km": 1.843,
+      "available": 16,
+      "low_battery": 4,
+      "target": 4,
+      "collection_required": 4
+    }
+  ],
+  "trucks": [
+    {
+      "id": "v0",
+      "capacity": 8,
+      "shift_minutes": 120,
+      "max_distance_km": 40
+    },
+    {
+      "id": "v1",
+      "capacity": 8,
+      "shift_minutes": 120,
+      "max_distance_km": 40
+    }
+  ],
+  "day_type": "weekday",
+  "tags": [
+    "demand_shift",
+    "capacity",
+    "route_budget",
+    "battery_collection"
+  ]
+}

@@ -1,0 +1,701 @@
+{
+  "version": 1,
+  "id": "hard_night_s47",
+  "difficulty": "hard",
+  "period": "night",
+  "seed": 47,
+  "synthetic": true,
+  "distance_model": "euclidean_km",
+  "speed_kmh": 30,
+  "service_minutes_per_scooter": 0.5,
+  "weights": {
+    "unmet_target": 100,
+    "uncollected": 50,
+    "distance_km": 1
+  },
+  "depot": {
+    "x_km": 10.0,
+    "y_km": 10.0
+  },
+  "stations": [
+    {
+      "id": "s000",
+      "kind": "residential",
+      "x_km": 5.235,
+      "y_km": 9.367,
+      "available": 2,
+      "low_battery": 2,
+      "target": 17,
+      "collection_required": 2
+    },
+    {
+      "id": "s001",
+      "kind": "transit",
+      "x_km": 2.516,
+      "y_km": 1.871,
+      "available": 9,
+      "low_battery": 5,
+      "target": 0,
+      "collection_required": 5
+    },
+    {
+      "id": "s002",
+      "kind": "business",
+      "x_km": 0.606,
+      "y_km": 11.093,
+      "available": 5,
+      "low_battery": 2,
+      "target": 2,
+      "collection_required": 2
+    },
+    {
+      "id": "s003",
+      "kind": "leisure",
+      "x_km": 17.531,
+      "y_km": 0.617,
+      "available": 5,
+      "low_battery": 3,
+      "target": 5,
+      "collection_required": 3
+    },
+    {
+      "id": "s004",
+      "kind": "residential",
+      "x_km": 2.634,
+      "y_km": 8.513,
+      "available": 5,
+      "low_battery": 4,
+      "target": 19,
+      "collection_required": 4
+    },
+    {
+      "id": "s005",
+      "kind": "transit",
+      "x_km": 8.447,
+      "y_km": 1.38,
+      "available": 6,
+      "low_battery": 4,
+      "target": 2,
+      "collection_required": 4
+    },
+    {
+      "id": "s006",
+      "kind": "business",
+      "x_km": 0.928,
+      "y_km": 6.165,
+      "available": 5,
+      "low_battery": 2,
+      "target": 4,
+      "collection_required": 2
+    },
+    {
+      "id": "s007",
+      "kind": "leisure",
+      "x_km": 13.814,
+      "y_km": 3.749,
+      "available": 11,
+      "low_battery": 5,
+      "target": 11,
+      "collection_required": 5
+    },
+    {
+      "id": "s008",
+      "kind": "residential",
+      "x_km": 2.069,
+      "y_km": 11.385,
+      "available": 0,
+      "low_battery": 5,
+      "target": 12,
+      "collection_required": 5
+    },
+    {
+      "id": "s009",
+      "kind": "transit",
+      "x_km": 12.972,
+      "y_km": 10.025,
+      "available": 8,
+      "low_battery": 4,
+      "target": 4,
+      "collection_required": 4
+    },
+    {
+      "id": "s010",
+      "kind": "business",
+      "x_km": 17.426,
+      "y_km": 13.377,
+      "available": 5,
+      "low_battery": 7,
+      "target": 3,
+      "collection_required": 7
+    },
+    {
+      "id": "s011",
+      "kind": "leisure",
+      "x_km": 11.828,
+      "y_km": 12.943,
+      "available": 6,
+      "low_battery": 2,
+      "target": 7,
+      "collection_required": 2
+    },
+    {
+      "id": "s012",
+      "kind": "residential",
+      "x_km": 14.514,
+      "y_km": 6.669,
+      "available": 2,
+      "low_battery": 6,
+      "target": 9,
+      "collection_required": 6
+    },
+    {
+      "id": "s013",
+      "kind": "transit",
+      "x_km": 6.946,
+      "y_km": 13.069,
+      "available": 7,
+      "low_battery": 7,
+      "target": 3,
+      "collection_required": 7
+    },
+    {
+      "id": "s014",
+      "kind": "business",
+      "x_km": 14.859,
+      "y_km": 9.43,
+      "available": 7,
+      "low_battery": 7,
+      "target": 2,
+      "collection_required": 7
+    },
+    {
+      "id": "s015",
+      "kind": "leisure",
+      "x_km": 4.821,
+      "y_km": 18.77,
+      "available": 4,
+      "low_battery": 4,
+      "target": 9,
+      "collection_required": 4
+    },
+    {
+      "id": "s016",
+      "kind": "residential",
+      "x_km": 0.153,
+      "y_km": 2.177,
+      "available": 2,
+      "low_battery": 6,
+      "target": 13,
+      "collection_required": 6
+    },
+    {
+      "id": "s017",
+      "kind": "transit",
+      "x_km": 7.952,
+      "y_km": 1.922,
+      "available": 13,
+      "low_battery": 5,
+      "target": 2,
+      "collection_required": 5
+    },
+    {
+      "id": "s018",
+      "kind": "business",
+      "x_km": 12.655,
+      "y_km": 2.939,
+      "available": 4,
+      "low_battery": 5,
+      "target": 1,
+      "collection_required": 5
+    },
+    {
+      "id": "s019",
+      "kind": "leisure",
+      "x_km": 5.725,
+      "y_km": 10.489,
+      "available": 9,
+      "low_battery": 4,
+      "target": 3,
+      "collection_required": 4
+    },
+    {
+      "id": "s020",
+      "kind": "residential",
+      "x_km": 14.42,
+      "y_km": 1.227,
+      "available": 2,
+      "low_battery": 6,
+      "target": 11,
+      "collection_required": 6
+    },
+    {
+      "id": "s021",
+      "kind": "transit",
+      "x_km": 14.46,
+      "y_km": 18.554,
+      "available": 5,
+      "low_battery": 5,
+      "target": 2,
+      "collection_required": 5
+    },
+    {
+      "id": "s022",
+      "kind": "business",
+      "x_km": 8.138,
+      "y_km": 17.651,
+      "available": 3,
+      "low_battery": 5,
+      "target": 1,
+      "collection_required": 5
+    },
+    {
+      "id": "s023",
+      "kind": "leisure",
+      "x_km": 4.764,
+      "y_km": 0.769,
+      "available": 8,
+      "low_battery": 7,
+      "target": 5,
+      "collection_required": 7
+    },
+    {
+      "id": "s024",
+      "kind": "residential",
+      "x_km": 12.828,
+      "y_km": 3.219,
+      "available": 1,
+      "low_battery": 4,
+      "target": 13,
+      "collection_required": 4
+    },
+    {
+      "id": "s025",
+      "kind": "transit",
+      "x_km": 2.666,
+      "y_km": 10.054,
+      "available": 10,
+      "low_battery": 7,
+      "target": 4,
+      "collection_required": 7
+    },
+    {
+      "id": "s026",
+      "kind": "business",
+      "x_km": 19.247,
+      "y_km": 18.639,
+      "available": 4,
+      "low_battery": 7,
+      "target": 1,
+      "collection_required": 7
+    },
+    {
+      "id": "s027",
+      "kind": "leisure",
+      "x_km": 12.991,
+      "y_km": 8.928,
+      "available": 4,
+      "low_battery": 6,
+      "target": 7,
+      "collection_required": 6
+    },
+    {
+      "id": "s028",
+      "kind": "residential",
+      "x_km": 6.458,
+      "y_km": 5.2,
+      "available": 1,
+      "low_battery": 4,
+      "target": 12,
+      "collection_required": 4
+    },
+    {
+      "id": "s029",
+      "kind": "transit",
+      "x_km": 0.023,
+      "y_km": 16.122,
+      "available": 3,
+      "low_battery": 3,
+      "target": 0,
+      "collection_required": 3
+    },
+    {
+      "id": "s030",
+      "kind": "business",
+      "x_km": 19.837,
+      "y_km": 9.442,
+      "available": 2,
+      "low_battery": 3,
+      "target": 1,
+      "collection_required": 3
+    },
+    {
+      "id": "s031",
+      "kind": "leisure",
+      "x_km": 2.524,
+      "y_km": 4.01,
+      "available": 10,
+      "low_battery": 6,
+      "target": 6,
+      "collection_required": 6
+    },
+    {
+      "id": "s032",
+      "kind": "residential",
+      "x_km": 12.908,
+      "y_km": 18.679,
+      "available": 3,
+      "low_battery": 3,
+      "target": 3,
+      "collection_required": 3
+    },
+    {
+      "id": "s033",
+      "kind": "transit",
+      "x_km": 3.092,
+      "y_km": 15.537,
+      "available": 12,
+      "low_battery": 2,
+      "target": 3,
+      "collection_required": 2
+    },
+    {
+      "id": "s034",
+      "kind": "business",
+      "x_km": 17.655,
+      "y_km": 11.97,
+      "available": 5,
+      "low_battery": 5,
+      "target": 2,
+      "collection_required": 5
+    },
+    {
+      "id": "s035",
+      "kind": "leisure",
+      "x_km": 11.753,
+      "y_km": 16.61,
+      "available": 9,
+      "low_battery": 2,
+      "target": 11,
+      "collection_required": 2
+    },
+    {
+      "id": "s036",
+      "kind": "residential",
+      "x_km": 14.375,
+      "y_km": 1.086,
+      "available": 1,
+      "low_battery": 2,
+      "target": 18,
+      "collection_required": 2
+    },
+    {
+      "id": "s037",
+      "kind": "transit",
+      "x_km": 15.19,
+      "y_km": 15.892,
+      "available": 11,
+      "low_battery": 7,
+      "target": 1,
+      "collection_required": 7
+    },
+    {
+      "id": "s038",
+      "kind": "business",
+      "x_km": 15.752,
+      "y_km": 9.719,
+      "available": 7,
+      "low_battery": 3,
+      "target": 4,
+      "collection_required": 3
+    },
+    {
+      "id": "s039",
+      "kind": "leisure",
+      "x_km": 7.913,
+      "y_km": 4.086,
+      "available": 7,
+      "low_battery": 3,
+      "target": 10,
+      "collection_required": 3
+    },
+    {
+      "id": "s040",
+      "kind": "residential",
+      "x_km": 15.676,
+      "y_km": 19.292,
+      "available": 1,
+      "low_battery": 3,
+      "target": 11,
+      "collection_required": 3
+    },
+    {
+      "id": "s041",
+      "kind": "transit",
+      "x_km": 12.59,
+      "y_km": 19.173,
+      "available": 8,
+      "low_battery": 6,
+      "target": 4,
+      "collection_required": 6
+    },
+    {
+      "id": "s042",
+      "kind": "business",
+      "x_km": 5.431,
+      "y_km": 11.659,
+      "available": 7,
+      "low_battery": 5,
+      "target": 0,
+      "collection_required": 5
+    },
+    {
+      "id": "s043",
+      "kind": "leisure",
+      "x_km": 7.294,
+      "y_km": 11.426,
+      "available": 8,
+      "low_battery": 3,
+      "target": 13,
+      "collection_required": 3
+    },
+    {
+      "id": "s044",
+      "kind": "residential",
+      "x_km": 14.586,
+      "y_km": 12.968,
+      "available": 2,
+      "low_battery": 6,
+      "target": 14,
+      "collection_required": 6
+    },
+    {
+      "id": "s045",
+      "kind": "transit",
+      "x_km": 1.721,
+      "y_km": 18.862,
+      "available": 11,
+      "low_battery": 3,
+      "target": 1,
+      "collection_required": 3
+    },
+    {
+      "id": "s046",
+      "kind": "business",
+      "x_km": 18.232,
+      "y_km": 15.597,
+      "available": 9,
+      "low_battery": 7,
+      "target": 1,
+      "collection_required": 7
+    },
+    {
+      "id": "s047",
+      "kind": "leisure",
+      "x_km": 14.97,
+      "y_km": 8.659,
+      "available": 6,
+      "low_battery": 2,
+      "target": 7,
+      "collection_required": 2
+    },
+    {
+      "id": "s048",
+      "kind": "residential",
+      "x_km": 13.295,
+      "y_km": 7.79,
+      "available": 1,
+      "low_battery": 2,
+      "target": 9,
+      "collection_required": 2
+    },
+    {
+      "id": "s049",
+      "kind": "transit",
+      "x_km": 8.462,
+      "y_km": 12.151,
+      "available": 10,
+      "low_battery": 4,
+      "target": 2,
+      "collection_required": 4
+    },
+    {
+      "id": "s050",
+      "kind": "business",
+      "x_km": 5.142,
+      "y_km": 11.416,
+      "available": 8,
+      "low_battery": 4,
+      "target": 4,
+      "collection_required": 4
+    },
+    {
+      "id": "s051",
+      "kind": "leisure",
+      "x_km": 1.508,
+      "y_km": 9.808,
+      "available": 9,
+      "low_battery": 2,
+      "target": 5,
+      "collection_required": 2
+    },
+    {
+      "id": "s052",
+      "kind": "residential",
+      "x_km": 15.351,
+      "y_km": 0.406,
+      "available": 2,
+      "low_battery": 4,
+      "target": 9,
+      "collection_required": 4
+    },
+    {
+      "id": "s053",
+      "kind": "transit",
+      "x_km": 15.053,
+      "y_km": 16.406,
+      "available": 15,
+      "low_battery": 4,
+      "target": 0,
+      "collection_required": 4
+    },
+    {
+      "id": "s054",
+      "kind": "business",
+      "x_km": 13.779,
+      "y_km": 11.303,
+      "available": 8,
+      "low_battery": 2,
+      "target": 3,
+      "collection_required": 2
+    },
+    {
+      "id": "s055",
+      "kind": "leisure",
+      "x_km": 0.582,
+      "y_km": 13.024,
+      "available": 14,
+      "low_battery": 6,
+      "target": 13,
+      "collection_required": 6
+    },
+    {
+      "id": "s056",
+      "kind": "residential",
+      "x_km": 0.426,
+      "y_km": 19.29,
+      "available": 0,
+      "low_battery": 7,
+      "target": 15,
+      "collection_required": 7
+    },
+    {
+      "id": "s057",
+      "kind": "transit",
+      "x_km": 2.613,
+      "y_km": 10.681,
+      "available": 8,
+      "low_battery": 3,
+      "target": 2,
+      "collection_required": 3
+    },
+    {
+      "id": "s058",
+      "kind": "business",
+      "x_km": 6.034,
+      "y_km": 18.212,
+      "available": 2,
+      "low_battery": 6,
+      "target": 1,
+      "collection_required": 6
+    },
+    {
+      "id": "s059",
+      "kind": "leisure",
+      "x_km": 11.217,
+      "y_km": 15.243,
+      "available": 8,
+      "low_battery": 7,
+      "target": 4,
+      "collection_required": 7
+    },
+    {
+      "id": "s060",
+      "kind": "residential",
+      "x_km": 19.462,
+      "y_km": 3.077,
+      "available": 2,
+      "low_battery": 4,
+      "target": 11,
+      "collection_required": 4
+    },
+    {
+      "id": "s061",
+      "kind": "transit",
+      "x_km": 15.179,
+      "y_km": 2.916,
+      "available": 8,
+      "low_battery": 7,
+      "target": 4,
+      "collection_required": 7
+    },
+    {
+      "id": "s062",
+      "kind": "business",
+      "x_km": 4.986,
+      "y_km": 17.098,
+      "available": 9,
+      "low_battery": 5,
+      "target": 3,
+      "collection_required": 5
+    },
+    {
+      "id": "s063",
+      "kind": "leisure",
+      "x_km": 13.164,
+      "y_km": 6.251,
+      "available": 5,
+      "low_battery": 3,
+      "target": 5,
+      "collection_required": 3
+    }
+  ],
+  "trucks": [
+    {
+      "id": "v0",
+      "capacity": 16,
+      "shift_minutes": 180,
+      "max_distance_km": 90
+    },
+    {
+      "id": "v1",
+      "capacity": 16,
+      "shift_minutes": 180,
+      "max_distance_km": 90
+    },
+    {
+      "id": "v2",
+      "capacity": 16,
+      "shift_minutes": 180,
+      "max_distance_km": 90
+    },
+    {
+      "id": "v3",
+      "capacity": 16,
+      "shift_minutes": 180,
+      "max_distance_km": 90
+    },
+    {
+      "id": "v4",
+      "capacity": 16,
+      "shift_minutes": 180,
+      "max_distance_km": 90
+    }
+  ],
+  "day_type": "weekend",
+  "tags": [
+    "demand_shift",
+    "capacity",
+    "route_budget",
+    "battery_collection"
+  ]
+}
