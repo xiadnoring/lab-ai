@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "edge_battery_collection",
+  "difficulty": "edge",
+  "period": "night",
+  "seed": null,
+  "synthetic": true,
+  "distance_model": "euclidean_km",
+  "speed_kmh": 30,
+  "service_minutes_per_scooter": 0.5,
+  "weights": {
+    "unmet_target": 100,
+    "uncollected": 50,
+    "distance_km": 1
+  },
+  "depot": {
+    "x_km": 0,
+    "y_km": 0
+  },
+  "stations": [
+    {
+      "id": "a",
+      "kind": "residential",
+      "x_km": 1,
+      "y_km": 0,
+      "available": 0,
+      "target": 0,
+      "low_battery": 4,
+      "collection_required": 4
+    }
+  ],
+  "trucks": [
+    {
+      "id": "v0",
+      "capacity": 2,
+      "max_distance_km": 20,
+      "shift_minutes": 120
+    }
+  ],
+  "tags": [
+    "battery_collection"
+  ]
+}
