@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <string>
 
 #include "algo/solution.h"
@@ -8,8 +9,10 @@
 
 namespace app {
 
-// a v2 solution with explicit edge_ids for the official evaluator
-std::string v2_solution_to_json(const algo::V2Context& context, const CaseDataV2& data,
-                                const algo::Solution& solution);
+// Explicit paths replay the team's routing. A stop plan delegates paths to the reader.
+std::optional<std::string> v2_solution_to_json(const algo::V2Context& context,
+                                                const CaseDataV2& data,
+                                                const algo::Solution& solution,
+                                                bool stopPlan = false);
 
 } // namespace app

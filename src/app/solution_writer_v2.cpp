@@ -4,8 +4,8 @@ namespace app {
 
 namespace {
 
-void append_stop(std::string& out, const algo::V2Context& context, const CaseDataV2& data,
-                 const algo::Stop& stop, core::NodeId& currentNode) {
+void append_stop(std::string& out, const CaseDataV2& data, const algo::Stop& stop,
+                 const std::vector<core::EdgeId>* edges) {
     if (!out.empty()) {
         out.push_back(',');
     }
@@ -18,13 +18,10 @@ void append_stop(std::string& out, const algo::V2Context& context, const CaseDat
     if (stop.drop > 0) {
         out += ",\"drop\":" + std::to_string(stop.drop);
     }
-    // the leg goes out as explicit edge ids, an empty list means the current node
-    out += ",\"edge_ids\":[";
-    const std::optional<algo::LegPath>& legPath =
-        context.leg(currentNode, context.stationNodes[stop.stationIndex]);
-    if (legPath.has_value()) {
+    if (edges) {
+        out += ",\"edge_ids\":[";
         bool firstEdge = true;
-        for (const core::EdgeId edgeId : legPath->edges) {
+        for (const core::EdgeId edgeId : *edges) {
             if (!firstEdge) {
                 out.push_back(',');
             }
@@ -33,15 +30,17 @@ void append_stop(std::string& out, const algo::V2Context& context, const CaseDat
             out += data.edges[edgeId].id;
             out += "\"";
         }
+        out += "]";
     }
-    out += "]}";
-    currentNode = context.stationNodes[stop.stationIndex];
+    out += "}";
 }
 
 } // namespace
 
-std::string v2_solution_to_json(const algo::V2Context& context, const CaseDataV2& data,
-                                const algo::Solution& solution) {
+std::optional<std::string> v2_solution_to_json(const algo::V2Context& context,
+                                                const CaseDataV2& data,
+                                                const algo::Solution& solution,
+                                                bool stopPlan) {
     std::string out = "{\"routes\":[";
     bool firstRoute = true;
     for (const algo::Route& route : solution.routes) {
@@ -59,12 +58,23 @@ std::string v2_solution_to_json(const algo::V2Context& context, const CaseDataV2
         out += "\",\"stops\":[";
         std::string stops;
         core::NodeId currentNode = context.truckStartNodes[route.truckIndex];
+        double minute = 0.0;
         for (const algo::Stop& stop : route.stops) {
             if (stop.isDepot || stop.stationIndex < 0
                 || stop.stationIndex >= static_cast<int>(data.stations.size())) {
                 continue;
             }
-            append_stop(stops, context, data, stop, currentNode);
+            std::vector<core::EdgeId> traversed;
+            if (!stopPlan) {
+                const auto target = context.stationNodes[stop.stationIndex];
+                const auto leg = context.travel(currentNode, target, minute, &traversed);
+                minute += leg.minutes;
+                if (!leg.reached || minute > context.deadlineMinutes + 1e-9) {
+                    return std::nullopt;
+                }
+                currentNode = target;
+            }
+            append_stop(stops, data, stop, stopPlan ? nullptr : &traversed);
         }
         out += stops;
         out += "]}";

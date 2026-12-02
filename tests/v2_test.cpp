@@ -1,5 +1,6 @@
 #include "test_util.h"
 
+#include <limits>
 #include <string>
 
 #include "algo/evaluator_v2.h"
@@ -52,52 +53,6 @@ const std::string& tiny_v2_case_json() {
     {"id": "v1", "start_node_id": "n2", "capacity": 10, "initial_load": 0}
   ],
   "events": [],
-  "seed": 42
-})";
-    return json;
-}
-
-// the same case with a closure on the direct road n0 to n1
-const std::string& closure_v2_case_json() {
-    static const std::string json = R"({
-  "version": 2,
-  "id": "tiny_v2_closure",
-  "difficulty": "easy",
-  "period": "daytime",
-  "day_type": "weekday",
-  "deadline_minutes": 420,
-  "distance_model": "weighted_graph",
-  "nodes": [
-    {"id": "n0", "x_km": 0.0, "y_km": 0.0},
-    {"id": "n1", "x_km": 1.0, "y_km": 0.0},
-    {"id": "n2", "x_km": 2.0, "y_km": 0.0}
-  ],
-  "edges": [
-    {"id": "e01", "from": "n0", "to": "n1", "distance_km": 1.0,
-     "travel_minutes": {"morning": 6.0, "daytime": 6.0, "evening": 6.0, "night": 6.0}},
-    {"id": "e10", "from": "n1", "to": "n0", "distance_km": 1.0,
-     "travel_minutes": {"morning": 6.0, "daytime": 6.0, "evening": 6.0, "night": 6.0}},
-    {"id": "e12", "from": "n1", "to": "n2", "distance_km": 1.0,
-     "travel_minutes": {"morning": 6.0, "daytime": 6.0, "evening": 6.0, "night": 6.0}},
-    {"id": "e21", "from": "n2", "to": "n1", "distance_km": 1.0,
-     "travel_minutes": {"morning": 6.0, "daytime": 6.0, "evening": 6.0, "night": 6.0}},
-    {"id": "e02", "from": "n0", "to": "n2", "distance_km": 3.0,
-     "travel_minutes": {"morning": 12.0, "daytime": 12.0, "evening": 12.0, "night": 12.0}},
-    {"id": "e20", "from": "n2", "to": "n0", "distance_km": 3.0,
-     "travel_minutes": {"morning": 12.0, "daytime": 12.0, "evening": 12.0, "night": 12.0}}
-  ],
-  "stations": [
-    {"id": "s0", "node_id": "n0", "available": 10, "target": 4},
-    {"id": "s1", "node_id": "n1", "available": 0, "target": 6},
-    {"id": "s2", "node_id": "n2", "available": 2, "target": 2}
-  ],
-  "trucks": [
-    {"id": "v0", "start_node_id": "n0", "capacity": 10, "initial_load": 0},
-    {"id": "v1", "start_node_id": "n2", "capacity": 10, "initial_load": 0}
-  ],
-  "events": [
-    {"at_minute": 2, "edge_ids": ["e01", "e10"]}
-  ],
   "seed": 42
 })";
     return json;
@@ -170,19 +125,79 @@ void router_prefers_fast_then_short() {
     }
 }
 
-void router_avoids_closed_road() {
-    const auto data = app::parse_case_v2(closure_v2_case_json());
-    if (!data) {
-        check(false, "closure v2 case parses", __FILE__, __LINE__);
-        return;
+void closure_at_junction_preserves_remaining_stops() {
+    algo::V2Context context;
+    for (int i = 0; i < 5; ++i) {
+        context.graph.add_node();
     }
-    const algo::V2Context context = make_v2_context(*data);
-    const auto leg = context.leg(0, 1);
-    check(leg.has_value(), "closed direct road still leaves a detour", __FILE__, __LINE__);
-    if (leg) {
-        check_close(leg->minutes, 18.0, 1e-9, "detour minutes", __FILE__, __LINE__);
-        check_close(leg->km, 4.0, 1e-9, "detour km", __FILE__, __LINE__);
+    context.graph.add_edge(0, 1, 2.0, 1.0);
+    context.graph.add_edge(1, 2, 1.0, 1.0);
+    context.graph.add_edge(1, 3, 2.0, 2.0);
+    context.graph.add_edge(3, 2, 2.0, 2.0);
+    context.graph.add_edge(2, 4, 1.0, 1.0);
+    const double never = std::numeric_limits<double>::infinity();
+    context.closureMinutes = {never, 2.0, never, never, never};
+    context.stationNodes = {0, 2, 4};
+    context.truckStartNodes = {0};
+    context.deadlineMinutes = 20.0;
+    context.fill_leg_cache();
+
+    algo::CaseView view;
+    view.stations = {{0, 0, 6, 0, 0, 0}, {0, 0, 0, 0, 3, 0}, {0, 0, 0, 0, 3, 0}};
+    view.trucks = {{10, 1e18, 1e18}};
+    algo::Solution solution;
+    algo::Route route;
+    route.truckIndex = 0;
+    for (int station = 0; station < 3; ++station) {
+        algo::Stop stop;
+        stop.isDepot = false;
+        stop.stationIndex = station;
+        stop.pickup = station == 0 ? 6 : 0;
+        stop.drop = station == 0 ? 0 : 3;
+        route.stops.push_back(stop);
     }
+    solution.routes.push_back(route);
+    const algo::V2ReplayEvaluator evaluator(context, view);
+    const auto detour = evaluator.evaluate(solution);
+    check(detour.unmetTarget == 0 && detour.penalties == 0.0,
+          "both drops complete after the closure", __FILE__, __LINE__);
+    check_close(detour.distanceKm, 6.0, 1e-9, "only legal detour edges are used",
+                __FILE__, __LINE__);
+    check_close(detour.makespanMinutes, 7.0, 1e-9, "reroute starts at junction",
+                __FILE__, __LINE__);
+    app::CaseDataV2 data;
+    for (const auto* id : {"e01", "e12", "e13", "e32", "e24"}) {
+        data.edges.emplace_back().id = id;
+    }
+    for (const auto* id : {"s0", "s1", "s2"}) {
+        data.stations.emplace_back().id = id;
+    }
+    data.trucks.emplace_back().id = "v0";
+    const auto paths = app::v2_solution_to_json(context, data, solution);
+    check(paths && paths->find("\"edge_ids\":[\"e01\",\"e13\",\"e32\"]") != std::string::npos,
+          "explicit export records the roads selected by the C++ detour", __FILE__, __LINE__);
+    check(paths && paths->find("\"edge_ids\":[\"e24\"]") != std::string::npos,
+          "explicit export includes the next delivery", __FILE__, __LINE__);
+    const auto stops = app::v2_solution_to_json(context, data, solution, true);
+    check(stops && stops->find("edge_ids") == std::string::npos,
+          "stop-plan export delegates every leg to the reader", __FILE__, __LINE__);
+
+    context.closureMinutes[1] = 2.5;
+    const auto inFlight = evaluator.evaluate(solution);
+    check(inFlight.unmetTarget == 0 && inFlight.penalties == 0.0,
+          "van finishes an edge entered before closure", __FILE__, __LINE__);
+    check_close(inFlight.makespanMinutes, 4.0, 1e-9, "in-flight timing",
+                __FILE__, __LINE__);
+
+    context.closureMinutes[1] = 2.0;
+    context.closureMinutes[2] = 1.0;
+    const auto stranded = evaluator.evaluate(solution);
+    check(stranded.unmetTarget == 6 && stranded.penalties > 0.0,
+          "disconnected stops stay unserved", __FILE__, __LINE__);
+    check_close(stranded.distanceKm, 1.0, 1e-9, "no travel past disconnected junction",
+                __FILE__, __LINE__);
+    check(!app::v2_solution_to_json(context, data, solution),
+          "an unreachable stop cannot produce an explicit leg", __FILE__, __LINE__);
 }
 
 void evaluator_replays_benchmark_semantics() {
@@ -328,22 +343,6 @@ void planner_builds_complete_plan() {
     check(result.penalties == 0.0, "planner v2 plan is feasible", __FILE__, __LINE__);
 }
 
-void planner_works_with_closure() {
-    const auto data = app::parse_case_v2(closure_v2_case_json());
-    if (!data) {
-        check(false, "closure v2 case parses", __FILE__, __LINE__);
-        return;
-    }
-    const algo::CaseView view = make_v2_view(*data);
-    const algo::V2Context context = make_v2_context(*data);
-    const algo::V2InitialPlanner planner(context, view);
-    const algo::Solution solution = planner.build();
-    const algo::V2ReplayEvaluator evaluator(context, view);
-    const algo::FitnessResult result = evaluator.evaluate(solution);
-    check(result.unmetTarget == 0, "planner covers targets with closure", __FILE__, __LINE__);
-    check(result.penalties == 0.0, "planner avoids the closed road", __FILE__, __LINE__);
-}
-
 void writer_emits_edge_ids() {
     const auto data = app::parse_case_v2(tiny_v2_case_json());
     if (!data) {
@@ -354,7 +353,7 @@ void writer_emits_edge_ids() {
     const algo::V2Context context = make_v2_context(*data);
     const algo::V2InitialPlanner planner(context, view);
     const algo::Solution solution = planner.build();
-    const std::string json = app::v2_solution_to_json(context, *data, solution);
+    const std::string json = app::v2_solution_to_json(context, *data, solution).value_or("");
     check(json.find("\"routes\"") != std::string::npos, "writer has routes", __FILE__, __LINE__);
     check(json.find("\"truck_id\":\"v0\"") != std::string::npos, "writer has truck id",
           __FILE__, __LINE__);
@@ -367,12 +366,11 @@ void writer_emits_edge_ids() {
 bool run_v2_tests() {
     parser_reads_v2_case();
     router_prefers_fast_then_short();
-    router_avoids_closed_road();
+    closure_at_junction_preserves_remaining_stops();
     evaluator_replays_benchmark_semantics();
     evaluator_penalises_capacity_and_deadline();
     evaluator_drops_before_pickup();
     planner_builds_complete_plan();
-    planner_works_with_closure();
     writer_emits_edge_ids();
     return test_failures() == 0;
 }

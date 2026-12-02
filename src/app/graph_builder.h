@@ -18,7 +18,7 @@ struct CityGraph {
 // a complete graph of pairwise distances: a* on it gives exact euclidean times
 CityGraph build_city_graph(const algo::CaseView& caseView);
 
-// the directed road graph of a v2 case, closures from events arrive pre-blocked
+// the directed road graph of a v2 case before timed closures
 core::Graph build_road_graph(const CaseDataV2& data);
 
 } // namespace app

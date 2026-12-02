@@ -1,6 +1,7 @@
 #pragma once
 
 #include <optional>
+#include <span>
 #include <vector>
 
 #include "core/graph.h"
@@ -19,7 +20,8 @@ struct LegPath {
 class RoadRouter {
 public:
     std::optional<LegPath> find_path(const core::Graph& graph, core::NodeId from,
-                                     core::NodeId to) const;
+                                     core::NodeId to, std::span<const double> closureMinutes = {},
+                                    double minute = 0.0) const;
 };
 
 } // namespace algo

@@ -72,14 +72,15 @@ Solution V2InitialPlanner::build() const {
                     continue;
                 }
                 const core::NodeId sourceNode = context.stationNodes[source];
-                const std::optional<LegPath>& out = context.leg(sourceNode, destNode);
-                if (!out.has_value()) {
-                    continue;
-                }
                 for (std::size_t vanIndex = 0; vanIndex < vanCount; ++vanIndex) {
-                    const std::optional<LegPath>& approach =
-                        context.leg(positions[vanIndex], sourceNode);
-                    if (!approach.has_value()) {
+                    const auto approach =
+                        context.travel(positions[vanIndex], sourceNode, finish[vanIndex]);
+                    if (!approach.reached) {
+                        continue;
+                    }
+                    const double pickupMinute = finish[vanIndex] + approach.minutes;
+                    const auto out = context.travel(sourceNode, destNode, pickupMinute);
+                    if (!out.reached || pickupMinute + out.minutes > context.deadlineMinutes + 1e-9) {
                         continue;
                     }
                     const int count = std::min({balance[source], -balance[dest],
@@ -88,8 +89,8 @@ Solution V2InitialPlanner::build() const {
                         continue;
                     }
                     const TripCandidate candidate{
-                        finish[vanIndex] + approach->minutes + out->minutes,
-                        (approach->km + out->km) / static_cast<double>(count),
+                        pickupMinute + out.minutes,
+                        (approach.km + out.km) / static_cast<double>(count),
                         static_cast<int>(vanIndex), source, count};
                     if (!best || candidate_less(candidate, *best)) {
                         best = candidate;

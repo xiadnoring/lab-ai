@@ -24,8 +24,6 @@ struct VanState {
     int load = 0;
     double minute = 0.0;
     double km = 0.0;
-    bool unserved = false;
-    std::vector<core::EdgeId> edges;
 };
 
 struct HeapEntry {
@@ -94,25 +92,20 @@ FitnessResult V2ReplayEvaluator::evaluate(const Solution& solution) const {
                 continue;
             }
             const core::NodeId target = context.stationNodes[stop.stationIndex];
-            const std::optional<LegPath>& legPath = context.leg(van.node, target);
-            if (!legPath.has_value()) {
-                // no available path: the rest of the route stays unserved
-                penalties += kViolationWeight
-                             * static_cast<double>(route->stops.size() - van.stopIndex);
-                van.unserved = true;
-                break;
-            }
-            if (!legPath->edges.empty()) {
-                const double arrival = van.minute + legPath->minutes;
-                if (arrival > context.deadlineMinutes + kTimeToleranceMinutes) {
-                    penalties += kViolationWeight * (arrival - context.deadlineMinutes);
+            if (van.node != target) {
+                const auto leg = context.travel(van.node, target, van.minute);
+                van.minute += leg.minutes;
+                van.km += leg.km;
+                if (van.minute > context.deadlineMinutes + kTimeToleranceMinutes) {
+                    penalties += kViolationWeight * (van.minute - context.deadlineMinutes);
                 }
-                van.km += legPath->km;
-                van.edges.insert(van.edges.end(), legPath->edges.begin(), legPath->edges.end());
+                if (!leg.reached) {
+                    penalties += kViolationWeight
+                                 * static_cast<double>(route->stops.size() - van.stopIndex);
+                    break;
+                }
                 van.node = target;
-                van.minute = arrival;
-                queue.push(HeapEntry{arrival, entry.vanIndex});
-                // the next stop waits for the arrival event
+                queue.push(HeapEntry{van.minute, entry.vanIndex});
                 break;
             }
             // the van is already at the station: drop first, then pickup

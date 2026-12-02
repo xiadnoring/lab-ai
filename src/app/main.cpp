@@ -62,6 +62,7 @@ int main(int argc, char* argv[]) {
         std::cout << "  --case <path.json>              solve a single benchmark case\n";
         std::cout << "  --time-limit-ms <ms>            optimizer time budget, default 5000\n";
         std::cout << "  --optimizer <ea|pso>            optimizer choice, default ea\n";
+        std::cout << "  --stop-plan                    v2 export without fixed road paths\n";
         return 0;
     }
 
@@ -69,12 +70,16 @@ int main(int argc, char* argv[]) {
         long long timeLimitMs = 5000;
         std::string optimizerName = "ea";
         bool simulate = false;
+        bool stopPlan = false;
         double blockProb = 0.01;
         std::string outPath;
         for (int i = 3; i < argc;) {
             const std::string key = argv[i];
             if (key == "--simulate") {
                 simulate = true;
+                ++i;
+            } else if (key == "--stop-plan") {
+                stopPlan = true;
                 ++i;
             } else if (key == "--time-limit-ms" && i + 1 < argc) {
                 timeLimitMs = std::stoll(argv[i + 1]);
@@ -105,6 +110,7 @@ int main(int argc, char* argv[]) {
             v2Options.timeLimitMs = timeLimitMs;
             v2Options.optimizerName = optimizerName;
             v2Options.outputPath = outPath;
+            v2Options.stopPlan = stopPlan;
             return app::run_v2_case(argv[2], v2Options);
         }
 

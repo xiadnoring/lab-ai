@@ -1,6 +1,8 @@
 #include "app/v2_runner.h"
 
+#include <algorithm>
 #include <chrono>
+#include <limits>
 #include <fstream>
 #include <iostream>
 
@@ -68,6 +70,15 @@ int run_v2_case(const std::string& casePath, const V2RunOptions& options) {
 
     algo::V2Context context;
     context.graph = build_road_graph(*data);
+    if (!data->events.empty()) {
+        context.closureMinutes.assign(data->edges.size(), std::numeric_limits<double>::infinity());
+        for (const V2EventData& event : data->events) {
+            for (const std::string& edgeId : event.edgeIds) {
+                double& minute = context.closureMinutes[data->edgeIndex.at(edgeId)];
+                minute = std::min(minute, event.atMinute);
+            }
+        }
+    }
     context.stationNodes.reserve(data->stations.size());
     for (const V2StationData& station : data->stations) {
         context.stationNodes.push_back(
@@ -140,8 +151,18 @@ int run_v2_case(const std::string& casePath, const V2RunOptions& options) {
               << bestResult.vehicleMinutes << ", penalties " << bestResult.penalties << "\n";
 
     if (!options.outputPath.empty()) {
+        const auto json = v2_solution_to_json(context, *data, bestSolution, options.stopPlan);
+        if (!json) {
+            std::cerr << "cannot export explicit paths: a stop cannot be reached before the deadline\n";
+            return 1;
+        }
         std::ofstream out(options.outputPath);
-        out << v2_solution_to_json(context, *data, bestSolution) << "\n";
+        out << *json << "\n";
+        out.close();
+        if (!out) {
+            std::cerr << "cannot write solution to " << options.outputPath << "\n";
+            return 1;
+        }
         std::cout << "solution written to " << options.outputPath << "\n";
     }
     return 0;

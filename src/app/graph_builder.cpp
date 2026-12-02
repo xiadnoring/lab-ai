@@ -44,12 +44,6 @@ core::Graph build_road_graph(const CaseDataV2& data) {
         const auto to = static_cast<core::NodeId>(data.nodeIndex.at(edge.to));
         graph.add_edge(from, to, edge.travelMinutes[period], edge.distanceKm);
     }
-    // closures from events are known upfront, a static plan never enters them
-    for (const V2EventData& event : data.events) {
-        for (const std::string& edgeId : event.edgeIds) {
-            graph.block_edge(static_cast<core::EdgeId>(data.edgeIndex.at(edgeId)));
-        }
-    }
     return graph;
 }
 

@@ -61,6 +61,7 @@ void SimulationLoop::advance_to_next_stop(VanState& van, std::size_t vanIndex,
 void SimulationLoop::handle_blockage_for(VanState& van, std::size_t vanIndex,
                                          SimulationStats& stats) {
     ++stats.rerouteEvents;
+    van.pathRemainder = 0.0;
     const std::vector<algo::Stop> remaining(van.stops.begin()
                                                 + static_cast<long>(van.stopCursor),
                                             van.stops.end());
@@ -119,8 +120,12 @@ SimulationStats SimulationLoop::run() {
         state.stopCursor = 0;
         state.pathRemainder = 0.0;
         state.done = true;
-        if (i < plan.routes.size() && !plan.routes[i].stops.empty()) {
-            state.stops = plan.routes[i].stops;
+        const auto route = std::find_if(plan.routes.begin(), plan.routes.end(),
+                                        [i](const algo::Route& candidate) {
+                                            return candidate.truckIndex == static_cast<int>(i);
+                                        });
+        if (route != plan.routes.end() && !route->stops.empty()) {
+            state.stops = route->stops;
             state.done = false;
             state.path = path_between(pathFinder, graph, 0, node_of_stop(state.stops.front()));
         }
@@ -160,8 +165,7 @@ SimulationStats SimulationLoop::run() {
                 }
                 const core::Edge* edge = graph.find_edge(van.position, nextNode);
                 const bool edgeBlocked =
-                    edge == nullptr || edge->isBlocked
-                    || (blockedEdge && edge->id == *blockedEdge);
+                    edge == nullptr || (edge->isBlocked && van.pathRemainder == 0.0);
                 if (edgeBlocked) {
                     handle_blockage_for(van, i, stats);
                     continue;

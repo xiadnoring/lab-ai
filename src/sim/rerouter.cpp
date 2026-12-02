@@ -6,11 +6,11 @@ algo::Solution Rerouter::handle_blockage(const algo::Solution& currentPlan, core
                                          core::VanId currentVanId,
                                          const std::vector<algo::Stop>& remainingTasks,
                                          core::NodeId currentPosition) const {
-    // with a small remainder the global plan stays untouched
     if (remainingTasks.size() < kTasksToKeep || optimizer == nullptr) {
         return patch_first_task(currentPlan, currentVanId, currentPosition, remainingTasks);
     }
-    return optimizer->optimize(currentPlan);
+    return optimizer->optimize(
+        patch_first_task(currentPlan, currentVanId, currentPosition, remainingTasks));
 }
 
 algo::Solution Rerouter::patch_first_task(const algo::Solution& currentPlan,
@@ -23,7 +23,7 @@ algo::Solution Rerouter::patch_first_task(const algo::Solution& currentPlan,
             continue;
         }
         (void)currentPosition;
-        (void)remainingTasks;
+        route.stops = remainingTasks;
     }
     return patched;
 }

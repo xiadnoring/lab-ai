@@ -42,7 +42,9 @@ bool cost_less(const Cost& lhs, const Cost& rhs) noexcept {
 } // namespace
 
 std::optional<LegPath> RoadRouter::find_path(const core::Graph& graph, core::NodeId from,
-                                             core::NodeId to) const {
+                                             core::NodeId to,
+                                             std::span<const double> closureMinutes,
+                                             double minute) const {
     if (from >= graph.node_count() || to >= graph.node_count()) {
         return std::nullopt;
     }
@@ -82,8 +84,8 @@ std::optional<LegPath> RoadRouter::find_path(const core::Graph& graph, core::Nod
         }
 
         for (const core::Edge& edge : graph.edges_from(current.node)) {
-            // a blocked road never enters the search, closures arrive pre-blocked
-            if (edge.isBlocked) {
+            if (edge.isBlocked
+                || (!closureMinutes.empty() && closureMinutes[edge.id] <= minute + 1e-9)) {
                 continue;
             }
             const Cost candidate{current.minutes + graph.edge_weight(edge.id),
