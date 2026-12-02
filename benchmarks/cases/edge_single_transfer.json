@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "edge_single_transfer",
+  "difficulty": "edge",
+  "period": "morning",
+  "seed": null,
+  "synthetic": true,
+  "distance_model": "euclidean_km",
+  "speed_kmh": 30,
+  "service_minutes_per_scooter": 0.5,
+  "weights": {
+    "unmet_target": 100,
+    "uncollected": 50,
+    "distance_km": 1
+  },
+  "depot": {
+    "x_km": 0,
+    "y_km": 0
+  },
+  "stations": [
+    {
+      "id": "a",
+      "kind": "residential",
+      "x_km": 1,
+      "y_km": 0,
+      "available": 4,
+      "target": 0,
+      "low_battery": 0,
+      "collection_required": 0
+    },
+    {
+      "id": "b",
+      "kind": "residential",
+      "x_km": 2,
+      "y_km": 0,
+      "available": 0,
+      "target": 4,
+      "low_battery": 0,
+      "collection_required": 0
+    }
+  ],
+  "trucks": [
+    {
+      "id": "v0",
+      "capacity": 4,
+      "max_distance_km": 20,
+      "shift_minutes": 120
+    }
+  ],
+  "tags": [
+    "single_transfer"
+  ]
+}
