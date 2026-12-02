@@ -1,0 +1,31 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "gcc14",
+      "displayName": "gcc-toolset-14",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/gcc14",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "/opt/rs/gcc-toolset-14/root/usr/bin/g++"
+      }
+    },
+    {
+      "name": "clang17",
+      "displayName": "clang17",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/clang17",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "/usr/bin/clang++"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "gcc14", "configurePreset": "gcc14" },
+    { "name": "clang17", "configurePreset": "clang17" }
+  ],
+  "testPresets": [
+    { "name": "gcc14", "configurePreset": "gcc14", "output": { "outputOnFailure": true } },
+    { "name": "clang17", "configurePreset": "clang17", "output": { "outputOnFailure": true } }
+  ]
+}
