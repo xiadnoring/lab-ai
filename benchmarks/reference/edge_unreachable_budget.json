@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "routes": []
+  },
+  "expected": {
+    "unmet_target": 3,
+    "uncollected": 0,
+    "distance_km": 0,
+    "score": 300
+  }
+}
